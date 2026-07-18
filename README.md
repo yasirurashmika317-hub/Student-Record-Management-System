@@ -1,111 +1,167 @@
-# Student Record Management System
+# 🎓 Student Record Management System
 
-A console-based Java application for managing student records, built to demonstrate the practical use of core data structures: a **Binary Search Tree (BST)**, a **Linked List**, and a **Stack**.
+A console-based Java application that demonstrates the practical implementation of **Binary Search Tree (BST)**, **Linked List**, and **Stack** to efficiently manage student records.
 
-## Overview
+---
 
-The system stores students in a BST (keyed by student ID) for efficient insertion, lookup, and deletion. Each student node holds a linked list of enrolled courses. A stack powers an "undo" feature that restores the most recently deleted student.
+## 📌 Overview
 
-## Features
+The **Student Record Management System** is a menu-driven Java application developed for educational purposes to demonstrate the practical use of Data Structures and Algorithms (DSA).
 
-1. **Add a New Student** — inserts a student into the BST by ID.
-2. **Add a Course to a Student** — inserts a course record at the head of that student's course linked list.
-3. **Display a Student's Record** — prints a student's name, ID, and full list of enrolled courses with marks.
-4. **Delete a Student** — removes a student from the BST and saves a copy on the undo stack.
-5. **Undo Last Deletion** — pops the most recently deleted student off the stack and reinserts them (with their courses) into the BST.
-6. **Exit** — closes the application.
+The application stores student records using a **Binary Search Tree (BST)**, where each student is uniquely identified by their Student ID. Each student maintains a **Linked List** of enrolled courses, while a **Stack** is used to implement the Undo Delete feature.
 
-## Data Structures Used
+---
 
-| Structure         | Class          | Purpose                                             |
-|-------------------|----------------|------------------------------------------------------|
-| Binary Search Tree | `StudentNode` | Primary database of students, indexed by student ID  |
-| Linked List        | `CourseNode`  | Stores each student's enrolled courses and marks     |
-| Stack              | `StackNode`   | Maintains undo history for deleted students          |
+## ✨ Features
 
-## Project Structure
+* ➕ Add New Student
+* 📚 Add Course to Student
+* 🔍 Display Student Record
+* 🗑️ Delete Student
+* ↩️ Undo Last Deletion
+* ❌ Exit Application
 
-```
-main.java
-├── CourseNode              // Linked list node: course code + marks
-├── StudentNode              // BST node: student info + course list + left/right pointers
-├── StackNode                // Stack node: holds a deleted StudentNode
-└── StudentRecordSystem      // Main controller class
-    ├── addStudent()
-    ├── addCourseToStudent()
-    ├── deleteStudent()
-    ├── undoLastDelete()
-    ├── displayStudent()
-    └── main()               // Console menu loop
-```
+---
 
-## Requirements
+## 🛠 Technologies Used
 
-- **Java Development Kit (JDK) 8 or later**
-- A terminal / command prompt (no external libraries required — uses only `java.util.Scanner`)
+* Java
+* Object-Oriented Programming (OOP)
+* Binary Search Tree (BST)
+* Linked List
+* Stack
+* Command Line Interface (CLI)
 
-## Setup & Running
+---
 
-1. **Save the file** as `main.java` (the file must be named to match its public class if you rename `StudentRecordSystem` to `public`; as provided, no class is `public`, so any filename works, but `main.java` is recommended for clarity).
+## 📂 Project Structure
 
-2. **Compile** the program:
-   ```bash
-   javac main.java
-   ```
-   This produces several `.class` files, including `StudentRecordSystem.class`.
-
-3. **Run** the program:
-   ```bash
-   java StudentRecordSystem
-   ```
-
-4. **Use the menu** that appears in the console:
-   ```
-   --- Main Menu ---
-   1. Add a New Student
-   2. Add a Course to a Student
-   3. Display a Student's Record
-   4. Delete a Student
-   5. Undo Last Deletion
-   6. Exit
-   ```
-   Follow the prompts to enter student IDs, names, course codes, and marks.
-
-## Example Session
-
-```
-Enter your choice (1-6): 1
-Enter Student ID (Number): 101
-Enter Student Name: Alice Perera
-Success: Alice Perera added to the system.
-
-Enter your choice (1-6): 2
-Enter Student ID to add course to: 101
-Enter Course Code (e.g., ICT143): ICT143
-Enter Marks: 85.5
-Success: Course ICT143 added to Student 101
-
-Enter your choice (1-6): 3
-Enter Student ID to display: 101
-
---- Record for Alice Perera (ID: 101) ---
-Enrolled Courses:
-- ICT143 (Marks: 85.5)
-----------------------------------
+```text
+Student-Record-Management-System
+│
+├── main.java
+├── StudentNode.java
+├── CourseNode.java
+├── StackNode.java
+└── README.md
 ```
 
-## Notes & Known Limitations
+---
 
-- **In-memory only**: All data is lost when the program exits. There is no file or database persistence.
-- **Single-level undo**: The undo stack can hold multiple deletions, but only the most recent one is undone per call to option 5 (calling it repeatedly will keep restoring earlier deletions, most-recent first).
-- **No input validation on course marks/codes**: Duplicate course codes for the same student are not checked; adding the same course twice will create two entries.
-- **Duplicate IDs rejected**: Attempting to add a student with an ID that already exists prints an error and does not overwrite the existing record.
-- **Basic error handling**: Non-numeric input at menu prompts is caught, but entering text where a number is expected mid-flow (e.g., for Student ID after selecting option 1) may still throw an exception.
+## 📊 Data Structures Used
 
-## Possible Future Improvements
+| Data Structure           | Purpose                                  |
+| ------------------------ | ---------------------------------------- |
+| Binary Search Tree (BST) | Stores student records by Student ID     |
+| Linked List              | Stores enrolled courses for each student |
+| Stack                    | Supports Undo Delete functionality       |
 
-- Persist data to a file or database between sessions.
-- Add search/update functionality for existing students and courses.
-- Support removing individual courses from a student's list.
-- Add GPA/average marks calculation per student.
-- Replace console I/O with a GUI (e.g., JavaFX or Swing).
+---
+
+## ⚙️ Prerequisites
+
+* Java Development Kit (JDK 8 or later)
+* Command Prompt (CMD) or Terminal
+* Git (optional)
+
+---
+
+## 🚀 Installation
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/yasirurashmika317-hub/Student-Record-Management-System.git
+```
+
+### Navigate to the Project Folder
+
+```bash
+cd Student-Record-Management-System
+```
+
+### Compile the Program
+
+```bash
+javac main.java
+```
+
+### Run the Application
+
+```bash
+java StudentRecordSystem
+```
+
+---
+
+## 💻 Application Menu
+
+```text
+========== Student Record Management System ==========
+
+1. Add New Student
+2. Add Course to Student
+3. Display Student Record
+4. Delete Student
+5. Undo Last Deletion
+6. Exit
+
+======================================================
+```
+
+---
+
+## 📸 Sample Output
+
+```text
+Enter Student ID : 101
+Enter Student Name : Alice Perera
+
+Student added successfully.
+
+Enter Course Code : ICT143
+Enter Marks : 85.5
+
+Course added successfully.
+
+Student ID : 101
+Student Name : Alice Perera
+
+Courses
+--------------------------
+ICT143     Marks : 85.5
+```
+
+---
+
+## 🚧 Current Limitations
+
+* Data is stored only during program execution.
+* Records are lost after closing the application.
+* Duplicate course codes are not validated.
+* Console-based interface only.
+
+---
+
+## 🚀 Future Improvements
+
+* File or Database Storage
+* Student Update Function
+* Course Removal
+* GPA Calculation
+* Student Search Filters
+* JavaFX/Swing GUI Version
+
+---
+
+## 👨‍💻 Author
+
+**Yasiru Rashmika**
+
+GitHub: https://github.com/yasirurashmika317-hub
+
+---
+
+## 📄 License
+
+This project was developed for educational and academic purposes.
